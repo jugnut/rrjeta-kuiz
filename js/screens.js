@@ -21,7 +21,7 @@
   }
 
   function stat(value, label, cls) {
-    return el("div", { class: "stat " + (cls || "") }, [el("span", { class: "stat-num", text: String(value) }), el("span", { class: "stat-label", text: label })]);
+    return el("span", { class: "stat " + (cls || "") }, [el("strong", { text: String(value) }), " " + label]);
   }
 
   // Konfirmim brenda faqes (confirm() bllokohet në disa shfletues/korniza).
@@ -49,15 +49,14 @@
 
     return el("div", { class: "screen" }, [
       el("header", { class: "top" }, [
-        el("h1", { text: "Rrjeta Kompjuterike" }),
-        el("p", { class: "sub", text: all.length + " pyetje nga 12 fletë kuizesh · shqip, me origjinalin anglisht ku ka" })
+        el("h1", { text: "Rrjeta Kompjuterike" })
       ]),
-      el("section", { class: "stats" }, [
+      el("p", { class: "stats" }, [
         stat(counts.mastered || 0, "të zotëruara", "s-good"),
         stat(counts.wrong || 0, "për t'u përsëritur", "s-bad"),
         stat(counts.new || 0, "pa provuar", "")
       ]),
-      el("section", { class: "card setup" }, [
+      el("section", { class: "setup" }, [
         el("h3", { text: "Temat" }),
         el("div", { class: "chips" }, [
           el("button", { type: "button", class: "chip-btn" + (s.topics.length === 0 ? " on" : ""), onclick: function () { ctx.update({ topics: [] }); } }, "Të gjitha")
@@ -79,9 +78,8 @@
           el("button", { type: "button", class: "btn", onclick: ctx.startMistakes, disabled: !(counts.wrong > 0) }, "Përsërit gabimet (" + (counts.wrong || 0) + ")")
         ])
       ]),
-      el("button", { type: "button", class: "btn wide ghost", onclick: ctx.browse }, "Shfleto të gjitha pyetjet me përgjigje"),
+      el("button", { type: "button", class: "btn wide", onclick: ctx.browse }, "Të gjitha pyetjet"),
       el("footer", { class: "foot" }, [
-        el("p", { text: "Përgjigjet janë nga njohuritë e kursit Cisco dhe kontrolluar me çelësat e shkruar me dorë ku kishte. Shiko shënimet te pyetjet e dyshimta." }),
         resetButton(ctx.resetProgress)
       ])
     ]);
@@ -147,7 +145,7 @@
       wrongIds.length ? el("section", { class: "card" }, [
         el("h3", { text: "Gabimet e këtij raundi" }),
         el("ol", { class: "wrong-list" }, wrongIds.map(function (id) { return el("li", { text: byId[id].q }); }))
-      ]) : el("p", { class: "card center", text: "Asnjë gabim. Shumë mirë." }),
+      ]) : el("p", { class: "card center", text: "Asnjë gabim." }),
       el("div", { class: "actions" }, [
         wrongIds.length ? el("button", { type: "button", class: "btn primary", onclick: function () { ctx.startIds(wrongIds); } }, "Ribëji gabimet") : null,
         el("button", { type: "button", class: "btn", onclick: ctx.goHome }, "Kthehu në fillim")
@@ -175,14 +173,14 @@
       el("summary", {}, [
         el("span", { class: "dot " + st, title: STATUS_LABEL[st] }),
         el("span", { class: "b-q", text: q.q }),
-        el("span", { class: "chip chip-freq" + (q.src.length >= 4 ? " hot" : ""), text: "×" + q.src.length })
+        el("span", { class: "freq" + (q.src.length >= 4 ? " hot" : ""), text: "×" + q.src.length })
       ]),
       el("div", { class: "b-body" }, [
         q.ctx ? el("p", { class: "q-ctx", text: q.ctx }) : null,
         q.en ? el("p", { class: "q-en" }, [el("span", { class: "tag", text: "EN" }), q.en]) : null,
         q.img ? el("img", { class: "b-img", src: q.img, alt: "Figura", loading: "lazy" }) : null,
         answerBlock(q),
-        el("p", { class: "eli5-inline" }, [el("strong", { text: "ELI5: " }), q.eli5]),
+        el("p", { class: "eli5-inline" }, [el("strong", { text: "Ndihmë: " }), q.eli5]),
         el("p", {}, [el("strong", { text: "Pse: " }), q.why]),
         q.note ? el("p", { class: "note", text: q.note }) : null,
         el("p", { class: "muted small", text: TOPICS[q.t] + " · " + q.src.map(function (s) { return SOURCES[s]; }).join(", ") })

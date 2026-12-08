@@ -7,26 +7,15 @@
     return Array.isArray(q.a) ? q.a : [q.a];
   }
 
-  function typeHint(q) {
-    if (q.type === "multi") return "Zgjidh " + numberWord(answerList(q).length);
-    if (q.type === "match") return "Lidh çdo rresht";
-    if (q.type === "fill") return "Plotëso";
-    return "Një përgjigje";
-  }
-
-  function numberWord(n) {
-    return ["zero", "një", "dy", "tre", "katër", "pesë"][n] || String(n);
-  }
-
   function freqLabel(n) {
-    return n === 1 ? "Doli në 1 kuiz" : "Doli në " + n + " kuize";
+    return n === 1 ? "doli 1 herë" : "doli " + n + " herë";
   }
 
   function header(q) {
     var srcList = el("ul", { class: "src-list", hidden: true },
       q.src.map(function (s) { return el("li", { text: SOURCES[s] || s }); }));
     var freqBtn = el("button", {
-      class: "chip chip-freq" + (q.src.length >= 4 ? " hot" : ""),
+      class: "meta-link" + (q.src.length >= 4 ? " hot" : ""),
       type: "button",
       "aria-expanded": "false",
       onclick: function () {
@@ -37,9 +26,9 @@
 
     return [
       el("div", { class: "q-meta" }, [
-        el("span", { class: "chip", text: TOPICS[q.t] }),
-        freqBtn,
-        el("span", { class: "chip chip-plain", text: typeHint(q) })
+        el("span", { text: TOPICS[q.t] }),
+        el("span", { class: "sep", text: "·" }),
+        freqBtn
       ]),
       srcList,
       q.ctx ? el("p", { class: "q-ctx", text: q.ctx }) : null,
@@ -50,7 +39,7 @@
         q.cap ? el("figcaption", { text: q.cap }) : null
       ]) : null,
       el("details", { class: "eli5" }, [
-        el("summary", { text: "Çfarë po pyet? (ELI5)" }),
+        el("summary", { text: "Ndihmë" }),
         el("p", { text: q.eli5 })
       ])
     ];
