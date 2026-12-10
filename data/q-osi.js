@@ -22,7 +22,7 @@ window.QUESTIONS.push(
   a: 2,
   eli5: "Çfarë do të thotë shkurtimi OSI?",
   why: "OSI = Open Systems Interconnection, model i hapur (jo i një prodhuesi të vetëm) për lidhjen e sistemeve.",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "o03", t: "osi",
@@ -45,7 +45,7 @@ window.QUESTIONS.push(
   a: 1,
   eli5: "Router-i lexon adresën IP për të zgjedhur rrugën. Në cilin kat jeton IP-ja?",
   why: "Router-at punojnë në shtresën 3 (Network), sepse vendosin rrugën sipas adresës IP. Switch-et punojnë në shtresën 2 (Data Link, me MAC).",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "o05", t: "osi",
@@ -54,7 +54,7 @@ window.QUESTIONS.push(
   a: 2, fixed: true,
   eli5: "IP-ja është «adresa e shtëpisë» së kompjuterit. Në cilin numër kati të OSI vendoset?",
   why: "Adresat IP (logjike) janë në shtresën 3, Network. Shtresa 2 ka adresat MAC, shtresa 4 ka portat.",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "o06", t: "osi",
@@ -215,7 +215,7 @@ window.QUESTIONS.push(
   a: 2,
   eli5: "Si kukulla ruse: cili «zarf» është jashtë dhe cili brenda?",
   why: "Frame-i ka header-in e vet jashtë, pastaj header-in Network (IP), pastaj Transport (porta), pastaj të dhënat, dhe në fund trailer-in e frame-it (kontrolli i gabimeve).",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "o21", t: "osi",
@@ -224,7 +224,7 @@ window.QUESTIONS.push(
   a: 2,
   eli5: "Kur dërgon, çdo kat e mbështjell mesazhin me një letër të re. Çfarë ndodh me header-at?",
   why: "Gjatë enkapsulimit (lart → poshtë, te dërguesi) çdo shtresë shton header-in e vet. Te marrësi (poshtë → lart, dekapsulim) header-at hiqen.",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "o22", t: "osi",
@@ -355,5 +355,47 @@ window.QUESTIONS.push(
   eli5: "Çdo kat i OSI ka një punë. Lidh punën me katin.",
   why: "Physical = kabllo e sinjale. Data Link = aksesi në media (MAC). Network = routing me IP. Transport = dërgim skaj më skaj. Session = seancat. Presentation = formati, kodimi, enkriptimi. Application = ndërfaqja me programet.",
   src: ["P4"]
+},
+{
+  id: "o30", t: "osi",
+  q: "Cili informacion shtohet në header-in e frame-it në shtresën Data Link gjatë enkapsulimit?",
+  o: [
+    "Adresat IP të burimit dhe të destinacionit",
+    "Numrat e portave të burimit dhe të destinacionit",
+    "Adresat fizike (MAC) të burimit dhe të destinacionit",
+    "Numri sekuencial i segmentit"
+  ],
+  a: 2,
+  eli5: "Data Link është «postieri i lagjes»: i duhet adresa fizike e kartës së rrjetit (MAC).",
+  why: "Data Link e kthen paketën në frame duke shtuar adresat MAC (fizike). Adresat IP i shton shtresa Network, portat dhe numri sekuencial janë në header-in e shtresës Transport. Pyetje e ngjashme: o17.",
+  src: ["P13"]
+},
+{
+  id: "o31", t: "osi", type: "multi",
+  q: "Cilat nga elementet e mëposhtme përcaktohen nga protokollet e komunikimit në rrjet? (Zgjidh dy)",
+  o: [
+    "Formati dhe madhësia e mesazhit",
+    "Koha e dërgimit dhe kontrolli i rrjedhës së mesazheve (timing)",
+    "Ngjyra e kabllove të instaluara",
+    "Prodhuesi i pajisjeve të përdorura"
+  ],
+  a: [0, 1],
+  eli5: "Protokolli është «gramatika» e bisedës: si duket mesazhi dhe kur e dërgon. Jo ngjyra e telit.",
+  why: "Protokollet përcaktojnë formatin, madhësinë, kodimin, kohën (timing), kontrollin e rrjedhës dhe opsionet e dërgimit të mesazheve. Ngjyra e kabllove dhe prodhuesi s'kanë lidhje: protokollet ekzistojnë pikërisht që pajisje nga prodhues të ndryshëm të flasin bashkë.",
+  src: ["P13"]
+},
+{
+  id: "o32", t: "osi", type: "multi",
+  q: "Cilat nga veprimet e mëposhtme kryhen nga një pajisje fundore kur dërgon të dhëna në rrjet? (Zgjidh dy)",
+  o: [
+    "Enkapsulon të dhënat nëpër shtresat e modelit",
+    "Vendos prioritete QoS për trafikun e gjithë rrjetit",
+    "Rigjeneron sinjalet e dobësuara për pajisjet e tjera",
+    "Shton adresat IP të burimit dhe të destinacionit në header-in e paketës"
+  ],
+  a: [0, 3],
+  eli5: "Laptopi që dërgon një mesazh e paketon vetë dhe shkruan adresat mbi zarf. Punët e «rrugës» i bëjnë router-at dhe switch-et.",
+  why: "Pajisja fundore (burimi) e enkapsulon mesazhin nga shtresa Application poshtë dhe shton adresat IP burim/destinacion në header-in e paketës. Rigjenerimi i sinjaleve dhe vendosja e QoS për gjithë rrjetin janë punë të pajisjeve të ndërmjetme.",
+  src: ["P13"]
 }
 );

@@ -183,7 +183,7 @@
     a: 3,
     eli5: "Mbyllja e bisedës: «Mbarova» → «OK» → «Edhe unë mbarova» → «OK».",
     why: "Mbyllja TCP ka 4 hapa: A dërgon FIN, B kthen ACK, B dërgon FIN-in e vet, A kthen ACK. Çdo FIN konfirmohet me një ACK.",
-    src: ["P8"]
+    src: ["P8", "P13"]
   },
   {
     id: "t18", t: "transport", fixed: true,
@@ -210,7 +210,7 @@
     a: 0,
     eli5: SEQ_ELI5,
     why: "Segmenti 1 mbulon bytes 1–20. Segmenti 2 fillon te byte-i tjetër: 1 + 20 = 21.",
-    src: ["P8"]
+    src: ["P8", "P13"]
   },
   {
     id: "t21", t: "transport", ctx: SCENARIO_A, fixed: true,
@@ -219,7 +219,7 @@
     a: 1,
     eli5: SEQ_ELI5,
     why: "Segmenti 2 fillon te 21 dhe ka 55 bytes (21–75). Segmenti 3 fillon te 21 + 55 = 76.",
-    src: ["P8"]
+    src: ["P8", "P13"]
   },
   {
     id: "t22", t: "transport", ctx: SCENARIO_A, fixed: true,
@@ -228,7 +228,7 @@
     a: 3,
     eli5: SEQ_ELI5,
     why: "B mori bytes 1–20 dhe pret byte-in 21, prandaj ACK = 21.",
-    src: ["P8"]
+    src: ["P8", "P13"]
   },
   {
     id: "t23", t: "transport", ctx: SCENARIO_A, fixed: true,
@@ -237,7 +237,7 @@
     a: 0,
     eli5: SEQ_ELI5,
     why: "B ka marrë bytes 1–75 dhe pret 76, prandaj ACK = 76.",
-    src: ["P8"]
+    src: ["P8", "P13"]
   },
   {
     id: "t24", t: "transport", ctx: SCENARIO_A, fixed: true,
@@ -246,7 +246,7 @@
     a: 3,
     eli5: SEQ_ELI5,
     why: "Segmenti 3 mbulon 76–175 (100 bytes). B pret 176, prandaj ACK = 176.",
-    src: ["P8"]
+    src: ["P8", "P13"]
   },
   {
     id: "t25", t: "transport", ctx: SCENARIO_A, fixed: true,
@@ -255,7 +255,7 @@
     a: 0,
     eli5: "Të mungon faqja 2. Edhe pse ke faqen 3, cilën faqe kërkon?",
     why: "Me ACK kumulativ (të pritshëm), B konfirmon vetëm deri te vrima e parë. Mori 1–20, pastaj mungon 21–75, prandaj ACK = 21, edhe pse segmenti 3 ka ardhur.",
-    src: ["P8"]
+    src: ["P8", "P13"]
   },
   {
     id: "t26", t: "transport", type: "fill",
@@ -303,6 +303,38 @@
     eli5: "TCP = postë rekomande (me firmë, me lidhje). UDP = kartolinë (e hedh dhe shpreson).",
     why: "TCP është i besueshëm, connection-oriented dhe ridërgon çfarë s'është konfirmuar. UDP është jo i besueshëm, connectionless dhe nuk ka kontroll rrjedhe/trafiku.",
     src: ["P12"]
+  },
+  {
+    id: "t29", t: "transport",
+    q: "Cili nga protokollet e mëposhtme funksionon në shtresën Transport?",
+    o: ["TCP", "IP", "Ethernet", "HTTP"],
+    a: 0,
+    eli5: "Kush e çon mesazhin nga programi te programi: TCP, IP, Ethernet apo HTTP?",
+    why: "TCP (dhe UDP) janë protokollet e shtresës Transport. IP është në Network, Ethernet në Data Link/Physical, HTTP në Application.",
+    src: ["P13"]
+  },
+  {
+    id: "t30", t: "transport",
+    q: "Cili mekanizëm i TCP siguron që të dhënat e humbura të dërgohen përsëri?",
+    o: ["Kontrolli i aksesit në media", "Adresat IP të burimit dhe të destinacionit", "Numrat e portave", "Konfirmimet (ACK) dhe ritransmetimi"],
+    a: 3,
+    eli5: "Si e kupton dërguesi që letra humbi? Marrësi s'i thotë «e mora», kështu që e dërgon prapë.",
+    why: "TCP numëron bytes me numra sekuencialë dhe pret ACK. Nëse ACK-u nuk vjen brenda kohës, segmenti ritransmetohet. Aksesi në media është punë e Data Link, adresat IP e Network-ut, portat identifikojnë aplikacionet.",
+    src: ["P13"]
+  },
+  {
+    id: "t31", t: "transport",
+    q: "Një aplikacion transmeton audio live; humbja e një pakete të vogël është më pak e rëndësishme se vonesa. Cili protokoll transporti është më i përshtatshëm dhe pse?",
+    o: [
+      "TCP, sepse përdor header më të vogël se UDP",
+      "UDP, sepse ka vonesë minimale dhe nuk ritransmeton paketat e humbura",
+      "TCP, sepse garanton që të gjitha paketat arrijnë, pa marrë parasysh vonesën",
+      "UDP, sepse kërkon konfirmim për çdo paketë"
+    ],
+    a: 1,
+    eli5: "Në një telefonatë live, më mirë humb një rrokje sesa të presësh 2 sekonda që të vijë prapë.",
+    why: "UDP është connectionless, pa ACK dhe pa ritransmetim, prandaj ka vonesë minimale, ideal për audio/video live. TCP ka header më të madh (20 bytes kundrejt 8), dhe ritransmetimi i tij shton vonesë. UDP nuk kërkon konfirmime.",
+    src: ["P13"]
   }
   );
 })();

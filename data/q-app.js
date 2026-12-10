@@ -250,7 +250,7 @@ window.QUESTIONS.push(
   a: 0,
   eli5: "Kur shkarkon një film nga interneti në kompjuterin tënd, si quhet?",
   why: "Server → client = download. Client → server = upload.",
-  src: ["P8"]
+  src: ["P8", "P13"]
 },
 {
   id: "a23", t: "app",
@@ -268,7 +268,7 @@ window.QUESTIONS.push(
   a: 1,
   eli5: "Cili protokoll fillon me «http://» në browser?",
   why: "HTTP transferon faqet web. HTML është gjuha me të cilën shkruhen faqet, POP dhe SMTP janë për email.",
-  src: ["P8", "P9"]
+  src: ["P8", "P9", "P13"]
 },
 {
   id: "a25", t: "app",
@@ -323,7 +323,7 @@ window.QUESTIONS.push(
   a: 1,
   eli5: "Pjesa e fundit e emrit (pas pikës së fundit) është «niveli më i lartë». Cila është?",
   why: "TLD është pjesa e fundit: .com. paypal.com është emri i domain-it (niveli i dytë + TLD), www është host-i, https është protokolli.",
-  src: ["P8"]
+  src: ["P8", "P13"]
 },
 {
   id: "a30", t: "app",
@@ -425,5 +425,28 @@ window.QUESTIONS.push(
   eli5: "Kush e çon letrën nga një zyrë postare te tjetra, dhe me cilin protokoll?",
   why: "Midis serverave email-i lëviz nga MTA te MTA duke përdorur protokollin SMTP. MDA e dorëzon lokalisht në mailbox, MUA dhe POP3 janë nga ana e përdoruesit.",
   src: ["P12"]
+},
+{
+  id: "a39", t: "app",
+  q: "Një përdorues shkruan www.example.com në browser. Cila është radha e saktë e ngjarjeve?",
+  o: [
+    "Kërkesë DHCP → kërkesë HTTP GET → lidhje TCP → kërkesë DNS",
+    "Kërkesë DNS për adresën IP → lidhje TCP me serverin → kërkesë HTTP GET → përgjigje HTTP me faqen",
+    "Lidhje TCP → kërkesë DNS → përgjigje HTTP me faqen → kërkesë HTTP GET"
+  ],
+  a: 1, fixed: true,
+  eli5: "Para se t'i trokasësh derës, duhet të dish adresën (DNS), pastaj troket (TCP), pastaj kërkon (GET) dhe merr (përgjigja).",
+  why: "1) DNS e kthen emrin në adresë IP. 2) Browser-i hap lidhjen TCP me serverin (three-way handshake). 3) Dërgon HTTP GET. 4) Serveri kthen përgjigjen HTTP me faqen. Pa IP nuk mund të hapet TCP, dhe përgjigja s'mund të vijë para GET-it.",
+  note: "Në foto opsioni i katërt (d) është i prerë; janë dhënë vetëm tre të parët.",
+  src: ["P13"]
+},
+{
+  id: "a40", t: "app",
+  q: "Cili protokoll përdoret nga klienti i postës për të dërguar një mesazh email te serveri i postës?",
+  o: ["SMTP", "IMAP", "POP3", "HTTP"],
+  a: 0,
+  eli5: "Për të «postuar» letrën përdor SMTP. Për ta «tërhequr» nga kutia përdor POP3 ose IMAP.",
+  why: "SMTP (Simple Mail Transfer Protocol, porta 25) dërgon email-in nga klienti te serveri dhe midis serverave. POP3 dhe IMAP përdoren për të marrë email-in nga serveri. HTTP është për faqet web.",
+  src: ["P13"]
 }
 );

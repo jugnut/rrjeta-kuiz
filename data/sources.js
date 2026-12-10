@@ -11,7 +11,8 @@ window.SOURCES = {
   P9: "Quiz Nr.2 · Varianti B",
   P10: "Quiz 2-A (anglisht)",
   P11: "Quiz Nr.2 · variant tjetër (C)",
-  P12: "Quiz Nr.2 · variant tjetër (D)"
+  P12: "Quiz Nr.2 · variant tjetër (D)",
+  P13: "Kuizi i dhjetorit 2026 · Varianti A"
 };
 
 window.TOPICS = {

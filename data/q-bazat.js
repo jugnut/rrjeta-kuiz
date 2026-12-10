@@ -23,7 +23,7 @@ window.QUESTIONS.push(
   a: 1,
   eli5: "Kur zëri, videoja dhe të dhënat ndajnë të njëjtën «rrugë», kush vendos se kush kalon i pari?",
   why: "QoS u jep përparësi llojeve të caktuara të trafikut (p.sh. thirrjet zanore dhe videoja para shkarkimeve). Nuk hedh poshtë gjithë trafikun e tepërt, nuk vendos prioritet «precize» për çdo komunikim të vetëm, dhe nuk ka të bëjë me ndarjen e bandwidth-it me organizata të tjera.",
-  src: ["P1", "P2", "P3", "P4"]
+  src: ["P1", "P2", "P3", "P4", "P13"]
 },
 {
   id: "b03", t: "bazat",
@@ -42,7 +42,7 @@ window.QUESTIONS.push(
   a: 1,
   eli5: "Kompania hap një «derë të vogël» që klientët të shohin vetëm porositë e tyre. Si quhet ky rrjet?",
   why: "Extraneti është pjesë e rrjetit të kompanisë që u hapet në mënyrë të kontrolluar njerëzve jashtë saj (klientë, furnitorë). Intraneti është vetëm për punonjësit. Interneti është publik. Internetwork është term i përgjithshëm për rrjete të lidhura.",
-  src: ["P2", "P3", "P4", "P5"]
+  src: ["P2", "P3", "P4", "P5", "P13"]
 },
 {
   id: "b05", t: "bazat",
@@ -61,7 +61,7 @@ window.QUESTIONS.push(
   a: 2,
   eli5: "Cila pajisje është «fillimi ose fundi» i mesazhit, jo ndërmjetësi?",
   why: "Kamera (p.sh. kamera IP) krijon të dhëna, prandaj është pajisje fundore. Switch-i, router-i dhe firewall-i janë pajisje të ndërmjetme që vetëm kalojnë dhe filtrojnë trafikun.",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "b07", t: "bazat",
@@ -123,7 +123,7 @@ window.QUESTIONS.push(
   a: 4,
   eli5: "Gjej në figurë vetëm pajisjet që i përdorin njerëzit (laptopë, telefon, server, printer), jo router-at dhe switch-et.",
   why: "E dhe H janë laptopë, F është IP phone, I është server, J është printer: të gjitha fundore. A, C, D janë router-a dhe B, G janë switch-e, pra të ndërmjetme. Çdo opsion që përmban A, B, C, D ose G është i gabuar.",
-  src: ["P1"]
+  src: ["P1", "P13"]
 },
 {
   id: "b12", t: "bazat",
@@ -134,7 +134,7 @@ window.QUESTIONS.push(
   a: 2,
   eli5: "Gjej vetëm «kutitë e rrjetit» (router-at dhe switch-et), jo pajisjet e njerëzve.",
   why: "Router-at A, C, D dhe switch-et B, G janë pajisje të ndërmjetme. J (printer), E, H (laptopë), F (telefon) dhe I (server) janë fundore, ndaj çdo opsion me to është gabim.",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "b13", t: "bazat",
@@ -341,7 +341,7 @@ window.QUESTIONS.push(
   a: 1,
   eli5: "Çfarë vjen nga vetë mesazhi (jo nga rrjeti) dhe ndikon nëse arrin mirë?",
   why: "Faktorët e brendshëm lidhen me vetë mesazhin: madhësia, kompleksiteti dhe rëndësia e tij. Ridrejtimet, trafiku i njëkohshëm dhe cilësia e rrugës janë faktorë të jashtëm (të rrjetit).",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "b30", t: "bazat", type: "multi",
@@ -350,7 +350,7 @@ window.QUESTIONS.push(
   a: [0, 2],
   eli5: "Çdo bisedë ka dikë që flet, dikë që dëgjon dhe një «rrugë» mes tyre. Cilat janë dy prej tyre këtu?",
   why: "Elementet e komunikimit janë burimi (dërguesi), destinacioni (marrësi) dhe kanali (mediumi). Përshkallëzimi është cilësi e rrjetit, ndërsa multipleksimi dhe enkodimi janë procese.",
-  src: ["P3"]
+  src: ["P3", "P13"]
 },
 {
   id: "b31", t: "bazat", type: "match",
@@ -381,5 +381,64 @@ window.QUESTIONS.push(
   eli5: "A po dëmtohet vetë «rruga dhe makinat» e rrjetit (infrastruktura), apo «pakot» që kalojnë në të (përmbajtja)?",
   why: "Infrastruktura = pajisjet fizike, kabllot dhe konfigurimi i tyre (heqja nga priza, prerja e kabllit, ndryshimi i konfigurimit të pajisjes). Përmbajtja = vetë informacioni (ndryshimi i bazës së të dhënave, vjedhja e të dhënave, phishing).",
   src: ["P4"]
+},
+{
+  id: "b33", t: "bazat", type: "multi",
+  q: "Për cilat arsye, komunikimi i të dhënave në bazë të teknologjisë packet-switched connectionless u bë i përdorshëm në mënyrë masive? (Zgjidh dy)",
+  o: [
+    "Paketat e të dhënave mund të udhëtojnë në shumë rrugë të rrjetit në të njëjtën kohë",
+    "Mundet që në mënyrë të shpejtë t'i përshtatet humbjes apo ndërprerjes momentale së komunikimit të të dhënave",
+    "Lejon faturimin e rrjetit vetëm për sasinë e kohës që lidhja e komunikimit është përdorur",
+    "Kërkon që të vendoset një kanal ose rrugë (circuit) midis hostit burim dhe atij destinacion përpara se të dhënat të fillojnë të transferohen"
+  ],
+  a: [0, 1],
+  eli5: "Pse «letrat e vogla që gjejnë vetë rrugën» fituan ndaj «linjës telefonike të rezervuar»?",
+  why: "Packet-switched: paketat ndjekin rrugë të ndryshme njëkohësisht dhe, nëse një rrugë bie, gjejnë një tjetër. Faturimi sipas kohës dhe rezervimi i një qarku përpara dërgimit janë veti të circuit-switched. Version me «Zgjidh dy» i pyetjes b18.",
+  src: ["P13"]
+},
+{
+  id: "b34", t: "bazat",
+  q: "Duke marrë parasysh kriterin e sasisë dhe shpejtësisë së transmetimit të të dhënave, cila media komunikimi është më e preferueshme, pra më e shpejtë?",
+  o: ["Fibra optike", "Transmetimi wireless", "Kablli i bakrit", "Të gjitha kanë të njëjtën shpejtësi"],
+  a: 0, fixed: true,
+  eli5: "Cili «tub» mban më shumë të dhëna në sekondë: drita në xham, valët në ajër apo rryma në bakër?",
+  why: "Fibra optike ka bandwidth-in më të madh dhe humbje më të vogla. Bakri vjen i dyti, wireless është zakonisht më i ngadalti. Pyetja e kundërt (më e ngadalta) është b14.",
+  src: ["P13"]
+},
+{
+  id: "b35", t: "bazat",
+  q: "Cila organizatë është përgjegjëse për zhvillimin e standardeve të Internetit, si dokumentet RFC?",
+  o: ["ISO", "ITU", "IETF", "IEEE"],
+  a: 2,
+  eli5: "Kush i shkruan «rregullat e lojës» të Internetit (TCP, HTTP, DNS) në dokumente të quajtura RFC?",
+  why: "IETF (Internet Engineering Task Force) zhvillon standardet e Internetit dhe i publikon si RFC (Request for Comments). ISO bëri modelin OSI, ITU merret me telekomunikacionin, IEEE me standardet e LAN-it si Ethernet (802.3) dhe Wi-Fi (802.11).",
+  src: ["P13"]
+},
+{
+  id: "b36", t: "bazat",
+  q: "Një rrjet vazhdon të funksionojë edhe pse një lidhje ose një pajisje është prishur, sepse ekzistojnë rrugë alternative. Cila karakteristikë e rrjetit realizohet në këtë mënyrë?",
+  o: ["Siguria (security)", "Cilësia e shërbimit (QoS)", "Toleranca ndaj dështimeve (fault tolerance)", "Shkallëzueshmëria (scalability)"],
+  a: 2,
+  eli5: "Rruga kryesore u mbyll, por makinat vazhdojnë nga një rrugë anësore. Si quhet kjo «superfuqi»?",
+  why: "Toleranca ndaj dështimeve (fault tolerance) do të thotë që rrjeti mbijeton kur prishet diçka, falë rrugëve rezervë (redundancës). Shkallëzueshmëria ka të bëjë me rritjen, QoS me prioritetet, siguria me mbrojtjen.",
+  src: ["P13"]
+},
+{
+  id: "b37", t: "bazat",
+  q: "Si quhet tendenca që punonjësit të përdorin pajisjet e tyre personale (laptop, telefon, tablet) për të aksesuar burimet e rrjetit të organizatës?",
+  o: ["Cloud Computing", "BYOD (Bring Your Own Device)", "Online collaboration", "Rrjet konvergjues"],
+  a: 1,
+  eli5: "«Sille telefonin tënd në punë dhe puno me të.» Si quhet kjo?",
+  why: "BYOD = Bring Your Own Device: punonjësit përdorin pajisjet e veta për punë. Cloud computing = shërbime në internet, online collaboration = puna e përbashkët në distancë, rrjet konvergjues = zë, video dhe të dhëna në të njëjtin rrjet.",
+  src: ["P13"]
+},
+{
+  id: "b38", t: "bazat",
+  q: "Cila komandë shfaq konfigurimin bazë IP të kompjuterit?",
+  o: ["ping", "nslookup", "ipconfig", "tracert"],
+  a: 2,
+  eli5: "Dua të shoh adresën IP, maskën dhe gateway-n e kompjuterit tim. Çfarë shkruaj në Command Prompt?",
+  why: "ipconfig (në Windows; ifconfig/ip në Linux) shfaq adresën IP, subnet mask dhe default gateway. ping teston lidhjen me një host, nslookup pyet DNS-në për një emër, tracert tregon rrugën (hop-et) deri te destinacioni.",
+  src: ["P13"]
 }
 );
